@@ -193,9 +193,9 @@ The physical bridge will be subjected to loading to evaluate its structural perf
 
 | Measurement | Result |
 |---|---|
-| Bridge mass | TBD |
-| Maximum supported load | TBD |
-| Failure location | TBD |
+| Bridge mass | 5kg |
+| Maximum supported load | 10kg |
+| Failure location | Support legs |
 | Failure mechanism | TBD |
 | Load-to-weight ratio | TBD |
 
