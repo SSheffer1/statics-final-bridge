@@ -1,0 +1,4 @@
+Exp summary: For this experiment we're using 5 500kg weights to simulate a short train crossing the bridge.
+Trial 1: 500kg weights added one at a time until 5 are across the first 5 truss connectors. Afterwards the last is moved to the front one after another until all five are across, then they are removed in the same order.
+Trial 2: Garbage, throw out.
+Trial 3: Same as Trial 1 except timed, the weights are added every 5 seconds then every five seconds a weight is removed and five seconds after its replaced at the front.
