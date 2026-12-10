@@ -52,7 +52,6 @@ Under typical downward loading, the diagonal members primarily experience tensio
 
 ### Free-Body Diagram
 
-![Free Body Diagram](Bridgepics/FBD.png)
 
 ![Free Body Diagram](Bridgepics/FBD2.png)
 
