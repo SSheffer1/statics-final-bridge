@@ -210,7 +210,7 @@ This project provides an opportunity for our team to apply engineering statics t
 Through theoretical calculations, MATLAB programming, physical construction, and experimental testing, we aim to develop a better understanding of structural mechanics, engineering design, computational analysis, and collaborative problem-solving.
 
 A final reflection will be added following the completion of experimental testing.
-
+![Poster](Bridgepics/poster.png)
 ## 9. Project Contributors
 
 This project is a collaborative effort completed by three engineering students.
