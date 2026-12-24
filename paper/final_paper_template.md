@@ -8,7 +8,7 @@ A cantilever truss bridge balances arms that reach out past its supports, so the
 
 ![Figure 2: The finished model bridge. The two parallel side trusses are joined by cross-bracing, and the tall towers sit over the two supports.](../figures/paper/fig2_model_photo.png){width=60%}
 
-![Figure 3: Two-dimensional model of one side truss with the four force sensors (S1–S4). Supports are at C and M. The train of five masses enters at the free end O and moves to the left. Main-span diagonals are drawn schematically.](../figures/paper/fig3_model.png)
+![Figure 3: Two-dimensional model of one side truss with the four force sensors (S1–S4). Supports are at C and M. The train of five masses enters at the free end O and moves to the left. Main-span diagonals are drawn schematically.](../figures/paper/draft/fig3_model.png)
 
 ![Figure 4: Free-body diagram of the cantilever arm, cut through members TU, MU and MN. Unknown member forces are drawn as tension, pointing away from the free body. The loads shown are the worst case, with a mass at both N and O.](../figures/paper/fig4_section_fbd.png){width=60%}
 
@@ -18,9 +18,9 @@ A cantilever truss bridge balances arms that reach out past its supports, so the
 Figure 5: Octave script that builds the influence lines for the four sensor members and superposes the moving train on them. [TODO: update this caption once the final script is in.]
 :::
 
-![Figure 6: Influence lines for the four sensor members: the force in each member caused by a 1 N load at each position along the deck. Positive values are tension.](../figures/paper/fig5_influence_lines.png){width=85%}
+![Figure 6: Influence lines for the four sensor members: the force in each member caused by a 1 N load at each position along the deck. Positive values are tension.](../figures/paper/draft/fig5_influence_lines.png){width=85%}
 
-![Figure 7: Predicted (black) and measured member forces as the train crosses the bridge. Measured forces are zeroed, sign-flipped so tension is positive, and smoothed with a 1-second moving average. Both runs are aligned at the moment the first mass was placed.](../figures/paper/fig6_theory_vs_experiment.png){width=85%}
+![Figure 7: Predicted (black) and measured member forces as the train crosses the bridge. Measured forces are zeroed, sign-flipped so tension is positive, and smoothed with a 1-second moving average. Both runs are aligned at the moment the first mass was placed.](../figures/paper/draft/fig6_theory_vs_experiment.png){width=85%}
 
 # Discussion
 

@@ -33,7 +33,7 @@ In summary, the predictions matched the shape and sign of every measured force h
 
 Figure 3 shows the two-dimensional model of one side truss used in the analysis. The bottom chord has 14 panels of width $a = 0.18$ m, labeled A through O, for a total length of 2.52 m. The bridge rests on supports at nodes C and M. The tower over M rises to node T, 0.36 m above the deck, and the cantilever arm continues past M to the free end at O. Table 1 lists the measured dimensions.
 
-![Figure 3. Two-dimensional model of one side truss with the four force sensors (S1–S4). Supports are at C and M. The train of five masses enters at the free end O and moves to the left. Main-span diagonals are drawn schematically.](../figures/paper/fig3_model.png)
+![Figure 3. Two-dimensional model of one side truss with the four force sensors (S1–S4). Supports are at C and M. The train of five masses enters at the free end O and moves to the left. Main-span diagonals are drawn schematically.](../figures/paper/draft/fig3_model.png)
 
 | Quantity | Symbol | Value |
 |---|---|---|
@@ -132,7 +132,7 @@ The analysis was coded in Octave so that it could be repeated for every position
 
 4\. **Output.** The script plots each member's force against time and prints the largest tension and compression for each sensor.
 
-![Figure 5. Influence lines for the four sensor members: the force in each member caused by a 1 N load at each position along the deck. Positive values are tension.](../figures/paper/fig5_influence_lines.png)
+![Figure 5. Influence lines for the four sensor members: the force in each member caused by a 1 N load at each position along the deck. Positive values are tension.](../figures/paper/draft/fig5_influence_lines.png)
 
 The influence lines show why the cantilever behaves the way it does. JK goes into compression when the load is on either cantilever arm and into tension when it is in the main span. TU, MU and MN only carry force when the load is on the arm between M and O.
 
@@ -144,7 +144,7 @@ Figure 6 compares the predicted and measured force histories, and Table 2 compar
 
 $$\%\,\text{Deviation} = \frac{F_\text{exp} - F_\text{theory}}{|F_\text{theory}|} \times 100$$
 
-![Figure 6. Predicted (black) and measured member forces as the train crosses the bridge. Measured forces are zeroed, sign-flipped so tension is positive, and smoothed with a 1-second moving average. Both runs are aligned at the moment the first mass was placed.](../figures/paper/fig6_theory_vs_experiment.png)
+![Figure 6. Predicted (black) and measured member forces as the train crosses the bridge. Measured forces are zeroed, sign-flipped so tension is positive, and smoothed with a 1-second moving average. Both runs are aligned at the moment the first mass was placed.](../figures/paper/draft/fig6_theory_vs_experiment.png)
 
 | Member | Theory (N) | Run 1 (N) | Dev. | Run 2 (N) | Dev. |
 |---|---:|---:|---:|---:|---:|
