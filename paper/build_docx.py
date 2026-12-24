@@ -1,16 +1,19 @@
 """Build final_paper.docx from final_paper.md using the ENR 251 coding-report template.
 
-Usage (from this folder):  python3 build_docx.py
+Usage (from this folder):  python3 build_docx.py [source.md output.docx]
+With no arguments it builds final_paper.docx from final_paper.md.
 Needs pandoc. Pandoc copies the template's styles, header and footer; this script then
 fills in the header/footer text, gives tables fixed widths and borders (the template has
 no table style), and uses the template's "Captions" style for figure and table captions.
 """
-import re, shutil, subprocess, tempfile, zipfile
+import re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TEMPLATE = HERE.parents[1] / "coding-projects/templates/0_Coding Report Template 2024 - Copy.docx"
 SRC, OUT = HERE / "final_paper.md", HERE / "final_paper.docx"
+if len(sys.argv) == 3:
+    SRC, OUT = (Path(a).resolve() for a in sys.argv[1:])
 
 AUTHORS = "Steve Sheffer, Prince Tuyisingize, Kendil Bain"
 HEADER_TITLE = ("Final Paper", ": Cantilever Truss Bridge")
@@ -47,6 +50,25 @@ def fix_tables(doc):
     return doc
 
 
+ABSTRACT_BOX = ('<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/><w:tblW w:w="0" w:type="auto"/>'
+                '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>'
+                '</w:tblPr><w:tblGrid><w:gridCol w:w="9350"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="1440"/></w:trPr>'
+                '<w:tc><w:tcPr><w:tcW w:w="9350" w:type="dxa"/></w:tcPr>%s</w:tc></w:tr></w:tbl><w:p/>')
+
+
+def box_abstract(doc):
+    """Put the text under the Abstract heading in a one-cell bordered box, as the template does.
+    Only applies when the first heading in the body is Abstract (no title block)."""
+    body = doc.index("<w:body>")
+    h = re.search(r'<w:p>\s*<w:pPr>\s*<w:pStyle w:val="(\w+)"\s*/>.*?</w:p>', doc[body:], re.S)
+    if not h or h.group(1) != "Heading1" or ">Abstract<" not in h.group(0):
+        return doc
+    a = body + h.end()
+    stop = re.compile(r'<w:bookmarkEnd|<w:bookmarkStart|<w:p>\s*<w:pPr>\s*<w:pStyle w:val="Heading1"')
+    b = stop.search(doc, a).start()
+    return doc[:a] + ABSTRACT_BOX % doc[a:b].strip() + doc[b:]
+
+
 def add_missing_styles(styles_xml, document_xml):
     """Copy styles the document uses but the template lacks (e.g. "Table", "Compact")
     from pandoc's default reference.docx. Without "Table", table cells collapse into one column."""
@@ -80,7 +102,7 @@ def main():
             elif item.filename == "word/document.xml":
                 s = data.decode("utf-8")
                 s = re.sub(r'w:pStyle w:val="(ImageCaption|TableCaption)"', 'w:pStyle w:val="Captions"', s)
-                data = fix_tables(s).encode("utf-8")
+                data = box_abstract(fix_tables(s)).encode("utf-8")
             elif item.filename.startswith("word/header"):
                 s = data.decode("utf-8")
                 s = s.replace("<w:t>Name: ____________________________</w:t>", f"<w:t>{AUTHORS}</w:t>")
